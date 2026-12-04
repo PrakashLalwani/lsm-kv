@@ -298,8 +298,8 @@ compact T3+T2 and drop the tombstone  ->  T1': x=y   and k=old is visible again
 This engine drops tombstones only when the compaction includes the oldest
 table (`dropTombstones := hi == len(db.tables)`), and
 `TestTombstoneKeptByPartialCompaction` pins that behaviour down. LevelDB and
-RocksDB apply the same rule per key range: a tombstone may be dropped when no
-deeper level overlaps the key and no snapshot still needs the older version.
+RocksDB apply the same rule per key: a tombstone may be dropped when no
+deeper level holds data for the key and no snapshot still needs the older version.
 
 In a replicated store the same problem appears across machines. Cassandra keeps
 tombstones for `gc_grace_seconds` (10 days by default). If a replica was down
